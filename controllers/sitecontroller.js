@@ -1,4 +1,5 @@
 import siteModel from "../models/site.model.js";
+import billModel from "../models/bills.model.js";
 import JWT from "jsonwebtoken"
 import dotenv from 'dotenv'
 
@@ -195,9 +196,12 @@ export async function updatesite(req,res){
 
 export async function deletesite(req,res){
   try{
-      const {id}=req.params;
-      await siteModel.deleteOne({_id:id});
-      res.status(200).send({msg:"sucessfully deleted"})
+      const {email}=req.params;
+      await siteModel.deleteOne({email:email});
+       await billModel.deleteMany({email:email});
+
+      res.status(200).send({msg:"successfully deleted"})
+
   }catch (error){
       console.error(error);
       res.status(400).send({error})

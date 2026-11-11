@@ -106,6 +106,17 @@ export async function deletebill(req,res){
   }
  }
 
+ export async function deletemanybill(req,res){
+  try{
+      const {id}=req.body;
+      await billsmodel.deleteMany({_id:id});
+      res.status(200).send({msg:"sucessfully deleted"})
+  }catch (error){
+      console.error(error);
+      res.status(400).send({error})
+  }
+ }
+
 
 
 export const searchbillController = async (req, res) => {

@@ -12,7 +12,7 @@ router.post('/createsite', createsiteController)
 router.get('/getone-site/:id', getonesites)
 router.get('/get-site-by-phone/:phone', getOnesite)
 router.put('/update-site/:id', updatesite)
-router.delete('/delete-site/:id', deletesite)
+router.delete('/delete-site/:email', deletesite)
 router.post('/expenseslogin', managerloginController)
 // Route to check if a user is authenticated (without admin check)
 router.get('/userauth', requireSignIn,isSiteManager, (req, res) => {
