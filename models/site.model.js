@@ -34,6 +34,11 @@ state:{
         required:true
 
 },
+statecode:{
+        type:String,
+        required:true
+
+},
 fileno:{
         type:String,
         required:true

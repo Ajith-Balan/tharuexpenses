@@ -12,6 +12,7 @@ export  async function createsiteController(req, res) {
       phone,
       state,
       district,
+      statecode,
       fileno,
       password,
       
@@ -36,6 +37,7 @@ export  async function createsiteController(req, res) {
       phone,
       state,
       district,
+      statecode,
       fileno,
       password,
     });
@@ -102,6 +104,7 @@ const match = password === user.password;
           fileno: user.fileno,
           phone: user.phone,
           email: user.email,
+          statecode:user.statecode,
           state:user.state,
           district:user.district,
           role: user.role,
@@ -239,6 +242,7 @@ export const searchcontractController = async (req, res) => {
       $or: [
         { name: { $regex: keyword, $options: "i" } },
         { state: { $regex: keyword, $options: "i" } },
+        { statecode: { $regex: keyword, $options: "i" } },
         { fileno: { $regex: keyword, $options: "i" } },
         { district: { $regex: keyword, $options: "i" } },
         { phone: { $regex: keyword, $options: "i" } },

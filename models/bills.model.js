@@ -22,7 +22,6 @@ const billsSchema = new mongoose.Schema(
     },
     site: {
       type: String,
-      required: true,
     },
     
     fileno: {
