@@ -79,7 +79,6 @@ export async function getonebill(req,res) {
 }
 
 
-
 export async function updatebill(req,res){
   try{
       const {id}=req.params;

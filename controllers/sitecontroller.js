@@ -19,14 +19,7 @@ export  async function createsiteController(req, res) {
     } = req.body;
 
 
-       const exisitingUser = await siteModel.findOne({ email });
-    //exisiting user
-    if (exisitingUser) {
-      return res.status(200).send({
-        success: false,
-        msg: "Already Register please login",
-      });
-    }
+  
 
 
     // Create contract
@@ -173,8 +166,8 @@ export async function getonesites(req,res) {
 
 export async function getOnesite(req,res) {
   try {
-      const {phone}=req.params;
-      const site = await siteModel.findOne({phone:phone})
+      const {email}=req.params;
+      const site = await siteModel.findOne({email:email})
       res.status(200).send(site)
   } catch (error) {
       res.status(400).send(error)

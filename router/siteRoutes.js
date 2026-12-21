@@ -10,7 +10,7 @@ router.get('/getsites', getSites)
 router.post('/createsite', createsiteController)
 
 router.get('/getone-site/:id', getonesites)
-router.get('/get-site-by-phone/:phone', getOnesite)
+router.get('/get-site-by-email/:email', getOnesite)
 router.put('/update-site/:id', updatesite)
 router.delete('/delete-site/:email', deletesite)
 router.post('/expenseslogin', managerloginController)
